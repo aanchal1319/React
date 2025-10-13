@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useReducer } from "react";
 import AddTodo from "./AddTodo";
 import TaskList from "./TaskList";
 
@@ -10,35 +10,30 @@ const initialTodos = [
 ];
 
 export default function TaskApp() {
-  const [todos, setTodos] = useState(
+  const [todos, dispatch] = useReducer(tasksReducer,
     initialTodos
   );
 
   function handleAddTodo(title) {
-    setTodos([
-      ...todos,
-      {
-        id: nextId++,
-        title: title,
-        done: false
-      }
-    ]);
+   dispatch({
+    type:'added',
+    id:nextId++,
+    title:title
+   })
   }
 
   function handleChangeTodo(nextTodo) {
-    setTodos(todos.map(t => {
-      if (t.id === nextTodo.id) {
-        return nextTodo;
-      } else {
-        return t;
-      }
-    }));
+   dispatch({
+    type:'changed',
+    nextTodo:nextTodo
+   })
   }
 
   function handleDeleteTodo(todoId) {
-    setTodos(
-      todos.filter(t => t.id !== todoId)
-    );
+    dispatch({
+      type:'deleted',
+      id:todoId
+    })
   }
 
   return (
@@ -54,3 +49,29 @@ export default function TaskApp() {
     </>
   );
 }
+ function tasksReducer(todos,action){
+  switch(action.type){
+    case 'added' :{
+      return[...todos,{
+        id:action.id,
+        title:action.title,
+        done:false
+      }]
+    }
+    case 'changed':{
+      return todos.map(t=>{
+        if(t.id === action.nextTodo.id){
+          return action.nextTodo;
+        }else{
+          return t;
+        }
+      })
+    }
+    case 'deleted' :{
+      return todos.filter(t=>t.id !== action.id)
+    }
+    default:{
+      throw Error('Unknown action : ' + action.type)
+    }
+  }
+ }

@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 export const sculptureList = [{
   name: 'Homenaje a la Neurocirugía',
   artist: 'Marta Colvin Andrade',
@@ -71,3 +72,25 @@ export const sculptureList = [{
   url: 'https://i.imgur.com/6o5Vuyu.jpg',
   alt: 'A group of bronze hippo sculptures emerging from the sett sidewalk as if they were swimming.'
 }];
+
+export const LevelContext = createContext(1)
+
+export default function Heading ({children}){
+  const level =useContext(LevelContext)
+  switch(level){
+    case 1:
+      return<h1 className="text-5xl font-extrabold p-3">{children}</h1>
+     case 2:
+      return <h2 className="text-4xl font-bold p-3">{children}</h2>;
+    case 3:
+      return <h3 className="text-3xl font-semibold p-3">{children}</h3>;
+    case 4:
+      return <h4 className="text-2xl font-medium p-3">{children}</h4>;
+    case 5:
+      return <h5 className="text-xl font-light p-3">{children}</h5>;
+    case 6:
+      return <h6 className="text-lg font-extralight p-3">{children}</h6>;
+    default:
+      throw Error('Unknown level: ' + level);
+  }
+}

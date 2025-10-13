@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState ,useContext} from 'react';
 
 export default function TaskList({
   todos,
@@ -26,7 +26,7 @@ function Task({ todo, onChange, onDelete }) {
   if (isEditing) {
     todoContent = (
       <>
-        <input className='bg-white h-8 rounded-md flex gap-4'
+        <input className='bg-white h-8 rounded-md flex gap-4 justify-evenly p-5'
           value={todo.title}
           onChange={e => {
             onChange({
@@ -50,7 +50,7 @@ function Task({ todo, onChange, onDelete }) {
     );
   }
   return (
-    <label className='flex gap-4 p-4 items-center border border-red-300' >
+    <label className='flex gap-4 p-4 items-center border border-red-300 justify-evenly' >
       <input 
         type="checkbox"
         checked={todo.done}

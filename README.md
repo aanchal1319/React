@@ -1,107 +1,5 @@
-Stage 1: Environment Setup
 
-Node.js & VS Code
-
-Create React App / Vite setup
-
-Stage 2: React Basics
-
-JSX
-
-Functional Components
-
-Props
-
-State (useState)
-
-Event Handling
-
-Lists & Keys
-
-Conditional Rendering
-
-Mini Project 1: Counter App
-Mini Project 2: Basic Todo App
-
-Stage 3: Component Interaction
-
-Props Drilling
-
-Lifting State Up
-
-Children Props
-
-Mini Project 3: Multi-component Todo App
-
-Stage 4: Side Effects & Lifecycle
-
-useEffect
-
-Fetching API data
-
-Cleanup functions
-
-Mini Project 4: Users List from API
-
-Stage 5: Forms & Controlled Components
-
-Controlled Inputs
-
-Form Handling
-
-Basic Validation
-
-Mini Project 5: Login Form
-
-Stage 6: Routing
-
-React Router basics
-
-Routes & Nested Routes
-
-Navigation (Link)
-
-Mini Project 6: Multi-page Portfolio Website
-
-Stage 7: Styling (Tailwind CSS)
-
-Tailwind setup in React
-
-Utility-first CSS
-
-Responsive Design
-
-Replacing plain CSS with Tailwind
-
-Mini Project 7: Redesign Todo App or Portfolio with Tailwind
-
-Stage 8: Advanced State Management
-
-Context API (global state)
-
-Redux / Zustand / Jotai (optional)
-
-Custom Hooks
-
-Mini Project 8: Shopping Cart with global state
-
-Stage 9: API & Async
-
-Fetch API / Axios
-
-async/await inside useEffect
-
-Error handling & loading states
-
-Mini Project 9: Weather App
-
-Stage 10: Testing & Deployment (Optional)
-
-React Testing Library / Jest basics
-
-Deployment to Vercel / Netlify / GitHub Pages
-
-# What is React & its features
+# React Topics
 React setup (CRA, Vite)
 Components & JSX (Functional, Syntax, Props)
 State & Events (useState, Event handling)
@@ -110,16 +8,16 @@ Styling (Inline, CSS Modules, Tailwind basics)
 Hooks: useEffect, useRef, useContext
 Forms (Controlled, Uncontrolled, Validation)
 Component Communication (Parent-Child, Child-Parent, Sibling)
-React Router Basics (Routes, Route, Link, NavLink)
-Router Hooks (useParams, useNavigate)
+-React Router Basics (Routes, Route, Link, NavLink)
+-Router Hooks (useParams, useNavigate)
 Advanced Hooks: useReducer, useMemo, useCallback, Custom Hooks
 Context API (Global State)
-Performance Optimization (React.memo, Lazy loading, Suspense)
-Higher Order Components (HOC)
-Portals
-Error Boundaries, Fragments, StrictMode
+-Performance Optimization (React.memo, Lazy loading, Suspense)
+-Higher Order Components (HOC)
+-Portals
+-Error Boundaries, Fragments, StrictMode
 Local vs Global State
-Redux & Redux Toolkit (Store, Actions, Reducers, useSelector, useDispatch)
+-Redux & Redux Toolkit (Store, Actions, Reducers, useSelector, useDispatch)
 Modern Alternatives (Zustand, Recoil, Jotai)
 Fetch API & Axios
 API calls with useEffect
@@ -281,3 +179,9 @@ when u want to coordinate two components u lift there state up
 that means putting the state in closest parent component so that parent can controll the state
 It’s useful to consider components as “controlled” (driven by props) or “uncontrolled” (driven by state).
 
+# resetting and preserving state
+
+react keeps the state aslong as same component is rendered at same position
+state is associated with tree position in which u put that jsx 
+u can force subtree to reset by giving it different key
+dont nest component defination or u'll reset state by accident

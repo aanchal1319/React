@@ -4,7 +4,7 @@ export default function AddTodo({ onAddTodo }) {
   const [title, setTitle] = useState('');
   return (
     <> <section className='p-10 flex gap-4'>
-      <input className='h-10 w-[15rem] bg-white text-black border border-black rounded-md '
+      <input className='h-10 w-[15rem] p-4 bg-white text-black border border-black rounded-md '
         placeholder="Add todo"
         value={title}
         onChange={e => setTitle(e.target.value)}

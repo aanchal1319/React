@@ -87,10 +87,52 @@ export function Panel({title,children,isActive,onShow}){
 export function Acordian(){
   const [activeIndex,setActive] = useState(0)
   return(
-    <>
+    <div className='flex'>
     <Panel title="About" isActive={activeIndex===0} onShow={()=>setActive(0)}>Lorem ipsum dolor sit amet consectetur adipisicing elit. At!</Panel>
      <Panel title="About" isActive={activeIndex===1} onShow={()=>setActive(1)} >Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque dolorum, molestiae minima excepturi at nulla.</Panel>
-
-    </>
+ </div>
+    
   )
+}
+
+
+export function Scoreboard() {
+  const [isPlayerA, setIsPlayerA] = useState(true);
+  return (
+    <div>
+      {isPlayerA ? (
+        <Counter person="Taylor" />
+      ) : (
+        <Counter person="Sarah" />
+      )}
+      <button onClick={() => {
+        setIsPlayerA(!isPlayerA);
+      }}>
+        Next player!
+      </button>
+    </div>
+  );
+}
+
+function Counter({ person }) {
+  const [score, setScore] = useState(0);
+  const [hover, setHover] = useState(false);
+
+  let className = 'counter';
+  if (hover) {
+    className += ' hover';
+  }
+
+  return (
+    <div
+      className={className}
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+    >
+      <h1>{person}'s score: {score}</h1>
+      <button onClick={() => setScore(score + 1)}>
+        Add one
+      </button>
+    </div>
+  );
 }

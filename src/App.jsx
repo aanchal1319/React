@@ -5,7 +5,10 @@ import './App.css'
 import Button from './components/button.jsx'
 import { createContext,useContext } from 'react'
 import Gal from './components/useState.jsx'
-import { Acordian } from './components/useState.jsx'
+import { Acordian ,Scoreboard } from './components/useState.jsx'
+import Page from './components/page.jsx'
+import CatFriends from './components/ref.jsx'
+import Papp from './components/effect.jsx'
 /*What is react ?
 react is component based javascript librabry 
 JSX
@@ -128,6 +131,10 @@ function App() {
       <Display text={text}/> */}
       {/* </Container> */}
       <Acordian/>
+      {/* <div className='w-[500px] overflow-x-auto border border-black'><CatFriends/></div>
+      */}
+      <Papp/>
+     
   
     </div>
   );
