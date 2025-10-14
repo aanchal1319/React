@@ -9,6 +9,10 @@ import { Acordian ,Scoreboard } from './components/useState.jsx'
 import Page from './components/page.jsx'
 import CatFriends from './components/ref.jsx'
 import Papp from './components/effect.jsx'
+import SaveB from './components/customHook.jsx'
+import Canvas from './components/Point.jsx'
+import Countery from './components/zust.jsx'
+import Users from './api.jsx'
 /*What is react ?
 react is component based javascript librabry 
 JSX
@@ -134,7 +138,13 @@ function App() {
       {/* <div className='w-[500px] overflow-x-auto border border-black'><CatFriends/></div>
       */}
       <Papp/>
-     
+      <br/>
+      <SaveB/>
+      <Canvas/>
+      <br/>
+      <Countery/>
+      <br/>
+      <Users/>
   
     </div>
   );
