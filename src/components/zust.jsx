@@ -5,9 +5,9 @@ const useStore = create((set) => ({
   decrement: () => set((state) => ({ count: state.count - 1 })),
 }));
 
-export default function Countery(){
-  const {count,increment,decrement}=useStore()
-  return(
+export  function Countery() {
+  const { count, increment, decrement } = useStore()
+  return (
     <div>
       <p>Counter:{count}</p>
       <button onClick={increment}>+</button>
@@ -15,3 +15,9 @@ export default function Countery(){
     </div>
   )
 }
+let intialId = 0;
+const useTaskStore = create((set) => ({
+  todos: [],
+  addTodo: (title) => set((state) => ({ todos: [...state.todos, { id: intialId++, title, completed: false }], }))
+}))
+ export default useTaskStore;
